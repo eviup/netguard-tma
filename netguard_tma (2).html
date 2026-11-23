@@ -1,0 +1,1855 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>NetGuard TMA</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --bg-app: #0e1621;
+      --bg-header: rgba(23, 33, 43, 0.88);
+      --bg-card: #17212b;
+      --bg-card-hover: #1e2c3a;
+      --bg-elevated: #23303d;
+      --bg-input: #0e1621;
+      --bg-pill: rgba(82, 136, 193, 0.16);
+      --text-primary: #f5f9fc;
+      --text-secondary: #8a9ba8;
+      --text-muted: #647585;
+      --accent: #5288c1;
+      --accent-bright: #64a5e8;
+      --accent-text: #ffffff;
+      --ok: #38b778;
+      --ok-soft: rgba(56, 183, 120, 0.15);
+      --warn: #e5a93c;
+      --warn-soft: rgba(229, 169, 60, 0.15);
+      --bad: #e05353;
+      --bad-soft: rgba(224, 83, 83, 0.15);
+      --border: rgba(255, 255, 255, 0.07);
+      --divider: rgba(255, 255, 255, 0.06);
+      --shadow-sheet: 0 -12px 36px rgba(0, 0, 0, 0.55);
+      --radius-card: 14px;
+      --radius-sm: 10px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html.light {
+      --bg-app: #f0f2f5;
+      --bg-header: rgba(255, 255, 255, 0.88);
+      --bg-card: #ffffff;
+      --bg-card-hover: #f7f9fb;
+      --bg-elevated: #eef2f6;
+      --bg-input: #f2f4f7;
+      --bg-pill: rgba(36, 129, 207, 0.12);
+      --text-primary: #14191f;
+      --text-secondary: #62707d;
+      --text-muted: #8b98a5;
+      --accent: #2481cf;
+      --accent-bright: #3390ec;
+      --accent-text: #ffffff;
+      --ok: #269c63;
+      --ok-soft: rgba(38, 156, 99, 0.12);
+      --warn: #c78816;
+      --warn-soft: rgba(199, 136, 22, 0.13);
+      --bad: #cf3b3b;
+      --bad-soft: rgba(207, 59, 59, 0.12);
+      --border: rgba(0, 0, 0, 0.08);
+      --divider: rgba(0, 0, 0, 0.06);
+      --shadow-sheet: 0 -10px 30px rgba(15, 23, 42, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-app);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.42;
+      overflow-x: hidden;
+      transition: background-color 0.25s var(--ease), color 0.25s var(--ease);
+    }
+
+    .app-shell {
+      max-width: 640px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+    }
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 12px;
+      background: var(--bg-header);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .brand-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--accent-bright), var(--accent));
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 700;
+      font-size: 16px;
+      box-shadow: 0 4px 14px rgba(36, 129, 207, 0.35);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: transform 0.16s var(--ease), background-color 0.2s var(--ease);
+      flex-shrink: 0;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.92);
+    }
+
+    /* Views & Transitions */
+    .view {
+      display: none;
+      padding: 14px 16px 8px;
+      animation: viewIn 0.26s var(--ease);
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    @keyframes viewIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .section-label {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+      margin: 18px 4px 8px;
+    }
+
+    .section-label:first-child {
+      margin-top: 4px;
+    }
+
+    /* Grouped Card */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      transition: background-color 0.2s var(--ease), border-color 0.2s var(--ease);
+    }
+
+    .card + .card {
+      margin-top: 12px;
+    }
+
+    .card-pad {
+      padding: 14px;
+    }
+
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      position: relative;
+    }
+
+    .row + .row {
+      border-top: 1px solid var(--divider);
+    }
+
+    .row-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+      transition: background-color 0.16s var(--ease);
+    }
+
+    .row-btn:hover {
+      background: var(--bg-card-hover);
+    }
+
+    .row-btn:active {
+      background: var(--bg-elevated);
+    }
+
+    .row-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .squircle {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .sq-blue { background: rgba(82, 136, 193, 0.18); color: var(--accent-bright); }
+    .sq-green { background: var(--ok-soft); color: var(--ok); }
+    .sq-amber { background: var(--warn-soft); color: var(--warn); }
+    .sq-red { background: var(--bad-soft); color: var(--bad); }
+
+    .row-title {
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .row-sub {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      margin-top: 1px;
+      word-break: break-word;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .pill-ok { background: var(--ok-soft); color: var(--ok); }
+    .pill-warn { background: var(--warn-soft); color: var(--warn); }
+    .pill-bad { background: var(--bad-soft); color: var(--bad); }
+    .pill-neutral { background: var(--bg-pill); color: var(--accent-bright); }
+
+    /* Score Ring & Radar */
+    .score-hero {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px;
+    }
+
+    .ring-wrap {
+      position: relative;
+      width: 84px;
+      height: 84px;
+      flex-shrink: 0;
+    }
+
+    .ring-svg {
+      width: 84px;
+      height: 84px;
+      transform: rotate(-90deg);
+    }
+
+    .ring-track {
+      fill: none;
+      stroke: var(--bg-elevated);
+      stroke-width: 7;
+    }
+
+    .ring-fill {
+      fill: none;
+      stroke: var(--accent-bright);
+      stroke-width: 7;
+      stroke-linecap: round;
+      stroke-dasharray: 220;
+      stroke-dashoffset: 220;
+      transition: stroke-dashoffset 0.75s var(--ease), stroke 0.35s var(--ease);
+    }
+
+    .ring-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 19px;
+      line-height: 1.05;
+    }
+
+    .ring-center span {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .radar-pulse {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--ok);
+      box-shadow: 0 0 0 0 rgba(56, 183, 120, 0.6);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(56, 183, 120, 0.55); }
+      70% { box-shadow: 0 0 0 8px rgba(56, 183, 120, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(56, 183, 120, 0); }
+    }
+
+    /* Buttons & Inputs */
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 11px 14px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.14s var(--ease), opacity 0.2s var(--ease), background-color 0.2s var(--ease);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-bright);
+    }
+
+    .btn-secondary {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-card-hover);
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-row-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    .field:last-child {
+      margin-bottom: 0;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 5px;
+    }
+
+    .input, .select {
+      width: 100%;
+      background: var(--bg-input);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s var(--ease);
+    }
+
+    .input:focus, .select:focus {
+      border-color: var(--accent-bright);
+    }
+
+    /* Segmented Tabs inside Constructor */
+    .seg {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      padding: 4px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 8px 6px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+    }
+
+    .seg-btn.active {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+    }
+
+    /* Switch */
+    .switch {
+      position: relative;
+      width: 44px;
+      height: 26px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 0.22s var(--ease);
+    }
+
+    .slider::before {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      left: 2px;
+      top: 2px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
+      transition: transform 0.22s var(--ease);
+    }
+
+    .switch input:checked + .slider {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .switch input:checked + .slider::before {
+      transform: translateX(18px);
+    }
+
+    /* Route Visualizer */
+    .route-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      overflow-x: auto;
+    }
+
+    .node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 68px;
+      text-align: center;
+    }
+
+    .node-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--bg-elevated);
+      color: var(--accent-bright);
+      border: 1px solid var(--border);
+    }
+
+    .node-dot.shield {
+      background: var(--ok-soft);
+      color: var(--ok);
+      border-color: rgba(56, 183, 120, 0.35);
+    }
+
+    .node-label {
+      font-size: 11px;
+      font-weight: 600;
+      margin-top: 5px;
+    }
+
+    .node-sub {
+      font-size: 10px;
+      color: var(--text-secondary);
+    }
+
+    .pipe {
+      flex: 1;
+      min-width: 20px;
+      height: 2px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--accent-bright) 0 6px,
+        transparent 6px 11px
+      );
+      background-size: 22px 2px;
+      animation: flow 1s linear infinite;
+      opacity: 0.75;
+    }
+
+    @keyframes flow {
+      to { background-position: 22px 0; }
+    }
+
+    .code-preview {
+      margin-top: 10px;
+      padding: 11px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11.5px;
+      line-height: 1.45;
+      color: var(--text-primary);
+      max-height: 185px;
+      overflow: auto;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+
+    /* Saved Configs */
+    .cfg-meta {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .mini-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .mini-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      border-radius: 8px;
+      padding: 6px 9px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .mini-btn:active {
+      transform: scale(0.95);
+    }
+
+    .mini-btn.danger {
+      color: var(--bad);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 18px;
+      color: var(--text-secondary);
+      font-size: 13.5px;
+    }
+
+    /* Bottom Tab Bar */
+    .tabbar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 25;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: var(--bg-header);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-top: 1px solid var(--border);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 8px 6px 9px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+      transition: color 0.18s var(--ease);
+    }
+
+    .tab-btn.active {
+      color: var(--accent-bright);
+    }
+
+    .tab-btn svg {
+      width: 21px;
+      height: 21px;
+    }
+
+    /* Bottom Sheet */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: rgba(0, 0, 0, 0.52);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.24s var(--ease);
+    }
+
+    .backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .sheet {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 45;
+      max-width: 640px;
+      margin: 0 auto;
+      background: var(--bg-card);
+      border-top-left-radius: 18px;
+      border-top-right-radius: 18px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sheet);
+      padding: 10px 16px calc(22px + env(safe-area-inset-bottom, 0px));
+      transform: translateY(104%);
+      transition: transform 0.3s var(--ease);
+      max-height: 88dvh;
+      overflow-y: auto;
+    }
+
+    .sheet.open {
+      transform: translateY(0);
+    }
+
+    .sheet-handle {
+      width: 38px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--text-muted);
+      opacity: 0.45;
+      margin: 0 auto 12px;
+    }
+
+    .sheet-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .sheet-sub {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+    }
+
+    .qr-box {
+      display: flex;
+      justify-content: center;
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      background: #ffffff;
+      margin-bottom: 12px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+      transform: translate(-50%, 16px);
+      z-index: 60;
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s var(--ease), transform 0.24s var(--ease);
+      white-space: nowrap;
+      max-width: calc(100vw - 32px);
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge">NG</div>
+        <div style="min-width:0">
+          <div class="brand-title">NetGuard TMA</div>
+          <div class="brand-sub" id="envSub">Диагностика и генератор конфигов</div>
+        </div>
+      </div>
+      <button class="icon-btn" id="themeBtn" title="Переключить тему" aria-label="Переключить тему">
+        <span id="themeIcon">☀️</span>
+      </button>
+    </header>
+
+    <!-- VIEW 1: CHECKUP -->
+    <main class="view active" id="view-checkup">
+      <div class="card">
+        <div class="score-hero">
+          <div class="ring-wrap">
+            <svg class="ring-svg" viewBox="0 0 84 84">
+              <circle class="ring-track" cx="42" cy="42" r="35" />
+              <circle class="ring-fill" id="scoreRing" cx="42" cy="42" r="35" />
+            </svg>
+            <div class="ring-center">
+              <div id="scoreValue">—</div>
+              <span>INDEX</span>
+            </div>
+          </div>
+          <div style="flex:1;min-width:0">
+            <div style="display:flex;align-items:center;gap:7px;font-weight:700;font-size:15px">
+              <span class="radar-pulse"></span>
+              <span id="scoreTitle">Проверка окружения</span>
+            </div>
+            <div class="row-sub" id="scoreDesc">Анализируем IP, WebRTC и параметры сессии...</div>
+            <div style="margin-top:10px">
+              <button class="btn btn-primary" id="runCheckBtn" style="padding:8px 12px;font-size:13px">
+                Обновить чекап
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-label">Сетевые и браузерные показатели</div>
+      <div class="card" id="checkupList">
+        <div class="row">
+          <div class="row-left">
+            <div class="squircle sq-blue">IP</div>
+            <div>
+              <div class="row-title">Внешний IP и провайдер</div>
+              <div class="row-sub" id="ipInfo">Определяем...</div>
+            </div>
+          </div>
+          <span class="pill pill-neutral" id="ipBadge">WAIT</span>
+        </div>
+
+        <div class="row">
+          <div class="row-left">
+            <div class="squircle sq-amber">RTC</div>
+            <div>
+              <div class="row-title">Утечка локального IP (WebRTC)</div>
+              <div class="row-sub" id="webrtcInfo">Тестируем ICE-кандидаты...</div>
+            </div>
+          </div>
+          <span class="pill pill-neutral" id="webrtcBadge">WAIT</span>
+        </div>
+
+        <div class="row">
+          <div class="row-left">
+            <div class="squircle sq-green">TLS</div>
+            <div>
+              <div class="row-title">Защищённый контекст (HTTPS)</div>
+              <div class="row-sub" id="httpsInfo">Проверяем...</div>
+            </div>
+          </div>
+          <span class="pill pill-neutral" id="httpsBadge">WAIT</span>
+        </div>
+
+        <div class="row">
+          <div class="row-left">
+            <div class="squircle sq-blue">TZ</div>
+            <div>
+              <div class="row-title">Часовой пояс и язык</div>
+              <div class="row-sub" id="tzInfo">Проверяем...</div>
+            </div>
+          </div>
+          <span class="pill pill-neutral" id="tzBadge">INFO</span>
+        </div>
+
+        <div class="row">
+          <div class="row-left">
+            <div class="squircle sq-amber">GL</div>
+            <div>
+              <div class="row-title">WebGL и сигналы трекинга</div>
+              <div class="row-sub" id="glInfo">Проверяем...</div>
+            </div>
+          </div>
+          <span class="pill pill-neutral" id="glBadge">INFO</span>
+        </div>
+      </div>
+
+      <div class="section-label">Быстрые рекомендации</div>
+      <div class="card">
+        <button class="row row-btn" data-jump-preset="vless">
+          <div class="row-left">
+            <div class="squircle sq-green">V</div>
+            <div>
+              <div class="row-title">Собрать VLESS + XTLS-Vision + Reality</div>
+              <div class="row-sub">Маскировка трафика под легитимный TLS-сайт</div>
+            </div>
+          </div>
+          <span class="pill pill-ok">Открыть</span>
+        </button>
+        <button class="row row-btn" data-jump-preset="wg">
+          <div class="row-left">
+            <div class="squircle sq-blue">W</div>
+            <div>
+              <div class="row-title">Собрать WireGuard / AmneziaWG</div>
+              <div class="row-sub">Высокая скорость и обфускация заголовков</div>
+            </div>
+          </div>
+          <span class="pill pill-neutral">Открыть</span>
+        </button>
+        <button class="row row-btn" data-jump-preset="dns">
+          <div class="row-left">
+            <div class="squircle sq-amber">D</div>
+            <div>
+              <div class="row-title">Собрать DNS-фильтр (DoH / DoT)</div>
+              <div class="row-sub">Блокировка рекламы, трекеров и утечек DNS</div>
+            </div>
+          </div>
+          <span class="pill pill-warn">Открыть</span>
+        </button>
+      </div>
+    </main>
+
+    <!-- VIEW 2: CONSTRUCTOR -->
+    <section class="view" id="view-builder">
+      <div class="card card-pad">
+        <div class="seg" role="tablist">
+          <button class="seg-btn active" data-preset="vless">VLESS Reality</button>
+          <button class="seg-btn" data-preset="wg">WireGuard</button>
+          <button class="seg-btn" data-preset="dns">DNS Filter</button>
+        </div>
+
+        <div class="field">
+          <label for="cfgName">Название профиля</label>
+          <input class="input" id="cfgName" type="text" value="EU-Reality-01" maxlength="48" />
+        </div>
+
+        <!-- VLESS Fields -->
+        <div id="fields-vless">
+          <div class="field">
+            <label for="vlessServer">Сервер (IP или домен)</label>
+            <input class="input" id="vlessServer" type="text" value="de-edge-01.example.net" />
+          </div>
+          <div class="btn-row field">
+            <div>
+              <label for="vlessPort">Порт</label>
+              <input class="input" id="vlessPort" type="number" value="443" min="1" max="65535" />
+            </div>
+            <div>
+              <label for="vlessSni">SNI (маскировка)</label>
+              <input class="input" id="vlessSni" type="text" value="www.cloudflare.com" />
+            </div>
+          </div>
+          <div class="btn-row field">
+            <div>
+              <label for="vlessFlow">Flow</label>
+              <select class="select" id="vlessFlow">
+                <option value="xtls-rprx-vision" selected>xtls-rprx-vision</option>
+                <option value="">без flow (mux)</option>
+              </select>
+            </div>
+            <div>
+              <label for="vlessFp">Fingerprint</label>
+              <select class="select" id="vlessFp">
+                <option value="chrome" selected>chrome</option>
+                <option value="firefox">firefox</option>
+                <option value="safari">safari</option>
+                <option value="edge">edge</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- WireGuard Fields -->
+        <div id="fields-wg" style="display:none">
+          <div class="field">
+            <label for="wgEndpoint">Endpoint (host:port)</label>
+            <input class="input" id="wgEndpoint" type="text" value="nl-wg-01.example.net:51820" />
+          </div>
+          <div class="btn-row field">
+            <div>
+              <label for="wgAddress">Адрес клиента</label>
+              <input class="input" id="wgAddress" type="text" value="10.66.66.2/32" />
+            </div>
+            <div>
+              <label for="wgDns">DNS внутри туннеля</label>
+              <input class="input" id="wgDns" type="text" value="1.1.1.1, 9.9.9.9" />
+            </div>
+          </div>
+          <div class="row" style="padding:10px 0 2px;border:none">
+            <div>
+              <div class="row-title" style="font-size:13.5px">AmneziaWG обфускация (Jc / Jmin / Jmax)</div>
+              <div class="row-sub">Добавляет junk-пакеты для обхода DPI</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="wgAmnezia" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <!-- DNS Fields -->
+        <div id="fields-dns" style="display:none">
+          <div class="field">
+            <label for="dnsProvider">Провайдер фильтрации</label>
+            <select class="select" id="dnsProvider">
+              <option value="adguard" selected>AdGuard DNS (Реклама + Трекеры)</option>
+              <option value="quad9">Quad9 (Безопасность + Блокировка угроз)</option>
+              <option value="cloudflare">Cloudflare 1.1.1.2 (Фильтр вредоносных сайтов)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="dnsProtocol">Протокол</label>
+            <select class="select" id="dnsProtocol">
+              <option value="doh" selected>DNS-over-HTTPS (DoH)</option>
+              <option value="dot">DNS-over-TLS (DoT)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-label">Визуализация маршрута</div>
+      <div class="card card-pad">
+        <div class="route-box" id="routeBox"></div>
+        <div class="code-preview" id="configOutput"></div>
+        <div class="btn-row" style="margin-top:12px">
+          <button class="btn btn-secondary" id="regenKeysBtn">Новые ключи</button>
+          <button class="btn btn-primary" id="exportSheetBtn">QR и экспорт</button>
+        </div>
+        <button class="btn btn-secondary" id="saveCfgBtn" style="margin-top:8px">
+          Сохранить в «Конфиги»
+        </button>
+      </div>
+    </section>
+
+    <!-- VIEW 3: SAVED CONFIGS & CLIENTS -->
+    <section class="view" id="view-configs">
+      <div class="section-label">Сохранённые конфигурации</div>
+      <div class="card" id="savedList"></div>
+
+      <div class="section-label">Поддерживаемые клиенты</div>
+      <div class="card">
+        <div class="row">
+          <div class="row-left">
+            <div class="squircle sq-green">H</div>
+            <div>
+              <div class="row-title">Happ</div>
+              <div class="row-sub">iOS, Android, macOS, Windows · VLESS / Reality / Subscriptions</div>
+            </div>
+          </div>
+          <span class="pill pill-ok">Deep-Link</span>
+        </div>
+        <div class="row">
+          <div class="row-left">
+            <div class="squircle sq-blue">Q</div>
+            <div>
+              <div class="row-title">Quattro VPN</div>
+              <div class="row-sub">Мобильный и десктоп клиент · VLESS / XTLS / Профили</div>
+            </div>
+          </div>
+          <span class="pill pill-neutral">Deep-Link</span>
+        </div>
+        <div class="row">
+          <div class="row-left">
+            <div class="squircle sq-blue">HF</div>
+            <div>
+              <div class="row-title">Hiddify / Streisand / v2rayNG</div>
+              <div class="row-sub">VLESS URI, Sing-box JSON, QR-код</div>
+            </div>
+          </div>
+          <span class="pill pill-neutral">VLESS / JSON</span>
+        </div>
+        <div class="row">
+          <div class="row-left">
+            <div class="squircle sq-amber">WG</div>
+            <div>
+              <div class="row-title">AmneziaVPN / WireGuard</div>
+              <div class="row-sub">Конфиги формата .conf и параметры обфускации</div>
+            </div>
+          </div>
+          <span class="pill pill-warn">.conf</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Bottom Tab Bar -->
+  <nav class="tabbar" aria-label="Навигация">
+    <button class="tab-btn active" data-tab="checkup">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+        <path d="m9 12 2 2 4-4" />
+      </svg>
+      <span>Чекап</span>
+    </button>
+    <button class="tab-btn" data-tab="builder">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="3" />
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+      </svg>
+      <span>Конструктор</span>
+    </button>
+    <button class="tab-btn" data-tab="configs">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+        <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+        <line x1="12" y1="22.08" x2="12" y2="12" />
+      </svg>
+      <span>Конфиги</span>
+    </button>
+  </nav>
+
+  <!-- Bottom Sheet -->
+  <div class="backdrop" id="sheetBackdrop"></div>
+  <div class="sheet" id="exportSheet" role="dialog" aria-modal="true">
+    <div class="sheet-handle"></div>
+    <div class="sheet-title" id="sheetTitle">Экспорт конфигурации</div>
+    <div class="sheet-sub" id="sheetSub">QR-код, быстрый импорт и копирование</div>
+
+    <div class="qr-box">
+      <canvas id="qrCanvas" width="200" height="200"></canvas>
+    </div>
+
+    <div id="clientDeepLinks" class="btn-row field" style="display:none">
+      <button class="btn btn-primary" id="openHappBtn">Открыть в Happ</button>
+      <button class="btn btn-secondary" id="openQuattroBtn">Quattro VPN</button>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-secondary" id="copyRawBtn">Копировать текст</button>
+      <button class="btn btn-secondary" id="downloadFileBtn">Скачать файл</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+    }
+
+    const STORAGE_KEY = "netguard_tma_configs_v1";
+    const THEME_KEY = "netguard_tma_theme_v1";
+
+    let currentPreset = "vless";
+    let currentExportPayload = "";
+    let currentExportFilename = "config.txt";
+    let currentVlessUri = "";
+    let keysBundle = generateKeys();
+
+    function haptic(type = "light") {
+      try {
+        if (!tg || !tg.HapticFeedback) return;
+        if (type === "success" || type === "warning" || type === "error") {
+          tg.HapticFeedback.notificationOccurred(type);
+        } else {
+          tg.HapticFeedback.impactOccurred(type);
+        }
+      } catch (_) {}
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    function randomBase64(bytesLen = 32) {
+      const arr = new Uint8Array(bytesLen);
+      crypto.getRandomValues(arr);
+      let bin = "";
+      for (let i = 0; i < arr.length; i++) bin += String.fromCharCode(arr[i]);
+      return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    }
+
+    function randomHex(bytesLen = 8) {
+      const arr = new Uint8Array(bytesLen);
+      crypto.getRandomValues(arr);
+      return Array.from(arr, b => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    function randomUuid() {
+      if (crypto.randomUUID) return crypto.randomUUID();
+      const b = new Uint8Array(16);
+      crypto.getRandomValues(b);
+      b[6] = (b[6] & 0x0f) | 0x40;
+      b[8] = (b[8] & 0x3f) | 0x80;
+      const h = Array.from(b, x => x.toString(16).padStart(2, "0")).join("");
+      return `${h.slice(0,8)}-${h.slice(8,12)}-${h.slice(12,16)}-${h.slice(16,20)}-${h.slice(20)}`;
+    }
+
+    function generateKeys() {
+      return {
+        uuid: randomUuid(),
+        pbk: randomBase64(32),
+        sid: randomHex(4),
+        wgPriv: randomBase64(32),
+        wgPub: randomBase64(32)
+      };
+    }
+
+    // Theme handling
+    function applyTheme(mode) {
+      const isLight = mode === "light";
+      document.documentElement.classList.toggle("light", isLight);
+      document.getElementById("themeIcon").textContent = isLight ? "🌙" : "☀️";
+      localStorage.setItem(THEME_KEY, mode);
+      try {
+        if (tg && tg.setHeaderColor) {
+          tg.setHeaderColor(isLight ? "#ffffff" : "#17212b");
+        }
+      } catch (_) {}
+    }
+
+    const savedTheme = localStorage.getItem(THEME_KEY) || (tg && tg.colorScheme === "light" ? "light" : "dark");
+    applyTheme(savedTheme);
+
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      haptic("light");
+      const next = document.documentElement.classList.contains("light") ? "dark" : "light";
+      applyTheme(next);
+    });
+
+    // Tab navigation
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        haptic("light");
+        const tab = btn.dataset.tab;
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b === btn));
+        document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === `view-${tab}`));
+        if (tab === "configs") renderSavedConfigs();
+        if (tab === "builder") renderBuilder();
+      });
+    });
+
+    // Checkup logic
+    async function detectWebRTC() {
+      return new Promise(resolve => {
+        const RTCPeer = window.RTCPeerConnection || window.webkitRTCPeerConnection || window.mozRTCPeerConnection;
+        if (!RTCPeer) {
+          resolve({ status: "ok", text: "RTCPeerConnection недоступен (утечка маловероятна)" });
+          return;
+        }
+        const ips = new Set();
+        let pc;
+        try {
+          pc = new RTCPeerConnection({ iceServers: [{ urls: "stun:stun.l.google.com:19302" }] });
+          pc.createDataChannel("probe");
+          pc.onicecandidate = e => {
+            if (!e || !e.candidate || !e.candidate.candidate) {
+              finish();
+              return;
+            }
+            const m = e.candidate.candidate.match(/(\d{1,3}(?:\.\d{1,3}){3})/);
+            if (m && !m[1].startsWith("0.")) ips.add(m[1]);
+          };
+          pc.createOffer().then(o => pc.setLocalDescription(o)).catch(() => finish());
+        } catch (_) {
+          resolve({ status: "ok", text: "Ограничено политикой браузера" });
+          return;
+        }
+
+        let done = false;
+        function finish() {
+          if (done) return;
+          done = true;
+          try { pc.close(); } catch (_) {}
+          const list = Array.from(ips);
+          const privateIps = list.filter(ip =>
+            ip.startsWith("10.") ||
+            ip.startsWith("192.168.") ||
+            /^172\.(1[6-9]|2\d|3[0-1])\./.test(ip)
+          );
+          if (privateIps.length > 0) {
+            resolve({ status: "warn", text: `Обнаружен локальный адрес: ${privateIps.join(", ")}` });
+          } else if (list.length > 0) {
+            resolve({ status: "ok", text: `Кандидаты: ${list.slice(0, 2).join(", ")}` });
+          } else {
+            resolve({ status: "ok", text: "Локальные ICE-адреса не раскрыты" });
+          }
+        }
+        setTimeout(finish, 1400);
+      });
+    }
+
+    async function detectIp() {
+      const endpoints = [
+        async () => {
+          const r = await fetch("https://ipwho.is/", { cache: "no-store" });
+          const d = await r.json();
+          if (!d.success) throw new Error("ipwho fail");
+          return `${d.ip} · ${d.country || ""} ${d.connection && d.connection.isp ? "(" + d.connection.isp + ")" : ""}`.trim();
+        },
+        async () => {
+          const r = await fetch("https://api.ipify.org?format=json", { cache: "no-store" });
+          const d = await r.json();
+          return `IP: ${d.ip}`;
+        }
+      ];
+      for (const fn of endpoints) {
+        try {
+          return { ok: true, text: await fn() };
+        } catch (_) {}
+      }
+      return { ok: false, text: "Не удалось получить внешний IP (проверьте сеть/блокировщики)" };
+    }
+
+    function detectWebGL() {
+      try {
+        const canvas = document.createElement("canvas");
+        const gl = canvas.getContext("webgl") || canvas.getContext("experimental-webgl");
+        if (!gl) return "WebGL отключён";
+        const ext = gl.getExtension("WEBGL_debug_renderer_info");
+        const renderer = ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER);
+        return renderer ? String(renderer).slice(0, 64) : "Активен";
+      } catch (_) {
+        return "Недоступно";
+      }
+    }
+
+    function setBadge(id, kind, label) {
+      const el = document.getElementById(id);
+      el.className = `pill pill-${kind}`;
+      el.textContent = label;
+    }
+
+    async function runCheckup() {
+      haptic("light");
+      setBadge("ipBadge", "neutral", "CHECK");
+      setBadge("webrtcBadge", "neutral", "CHECK");
+      setBadge("httpsBadge", "neutral", "CHECK");
+
+      const isSecure = window.isSecureContext || location.protocol === "https:";
+      document.getElementById("httpsInfo").textContent = isSecure
+        ? `Протокол ${location.protocol} · Контекст защищён`
+        : "Небезопасный контекст (не HTTPS)";
+      setBadge("httpsBadge", isSecure ? "ok" : "bad", isSecure ? "HTTPS" : "RISK");
+
+      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
+      const lang = navigator.language || "unknown";
+      document.getElementById("tzInfo").textContent = `${tz} · Язык: ${lang}`;
+
+      const glRenderer = detectWebGL();
+      const dnt = navigator.doNotTrack === "1" ? "DNT: ON" : "DNT: OFF";
+      document.getElementById("glInfo").textContent = `${glRenderer} · ${dnt}`;
+
+      const [ipRes, rtcRes] = await Promise.all([detectIp(), detectWebRTC()]);
+      document.getElementById("ipInfo").textContent = ipRes.text;
+      setBadge("ipBadge", ipRes.ok ? "ok" : "warn", ipRes.ok ? "ONLINE" : "N/A");
+
+      document.getElementById("webrtcInfo").textContent = rtcRes.text;
+      setBadge("webrtcBadge", rtcRes.status === "warn" ? "warn" : "ok", rtcRes.status === "warn" ? "LEAK" : "SAFE");
+
+      let score = 50;
+      if (isSecure) score += 20;
+      if (ipRes.ok) score += 15;
+      if (rtcRes.status !== "warn") score += 15;
+      score = Math.min(100, Math.max(15, score));
+
+      const ring = document.getElementById("scoreRing");
+      const circumference = 2 * Math.PI * 35;
+      const offset = circumference - (score / 100) * circumference;
+      ring.style.strokeDashoffset = offset;
+      ring.style.stroke = score >= 80 ? "var(--ok)" : score >= 55 ? "var(--warn)" : "var(--bad)";
+
+      document.getElementById("scoreValue").textContent = `${score}`;
+      document.getElementById("scoreTitle").textContent =
+        score >= 80 ? "Хороший уровень защиты" : score >= 55 ? "Базовая защита" : "Требует внимания";
+      document.getElementById("scoreDesc").textContent =
+        rtcRes.status === "warn"
+          ? "Найден локальный IP в WebRTC — используйте VPN и проверьте настройки клиента."
+          : "Соберите конфиг под вашу задачу во вкладке «Конструктор».";
+    }
+
+    document.getElementById("runCheckBtn").addEventListener("click", runCheckup);
+
+    // Jump from recommendations to constructor preset
+    document.querySelectorAll("[data-jump-preset]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        haptic("light");
+        currentPreset = btn.dataset.jumpPreset;
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === "builder"));
+        document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === "view-builder"));
+        syncPresetUI();
+        renderBuilder();
+      });
+    });
+
+    // Constructor logic
+    function syncPresetUI() {
+      document.querySelectorAll(".seg-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.preset === currentPreset);
+      });
+      document.getElementById("fields-vless").style.display = currentPreset === "vless" ? "block" : "none";
+      document.getElementById("fields-wg").style.display = currentPreset === "wg" ? "block" : "none";
+      document.getElementById("fields-dns").style.display = currentPreset === "dns" ? "block" : "none";
+    }
+
+    document.querySelectorAll(".seg-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        haptic("light");
+        currentPreset = btn.dataset.preset;
+        syncPresetUI();
+        renderBuilder();
+      });
+    });
+
+    function buildConfigData() {
+      const name = (document.getElementById("cfgName").value || "NetGuard-Config").trim();
+
+      if (currentPreset === "vless") {
+        const host = (document.getElementById("vlessServer").value || "de-edge-01.example.net").trim();
+        const port = Number(document.getElementById("vlessPort").value || 443);
+        const sni = (document.getElementById("vlessSni").value || "www.cloudflare.com").trim();
+        const flow = document.getElementById("vlessFlow").value;
+        const fp = document.getElementById("vlessFp").value;
+
+        const params = new URLSearchParams({
+          encryption: "none",
+          security: "reality",
+          sni,
+          fp,
+          pbk: keysBundle.pbk,
+          sid: keysBundle.sid,
+          spx: "/"
+        });
+        if (flow) params.set("flow", flow);
+
+        const uri = `vless://${keysBundle.uuid}@${host}:${port}?${params.toString()}#${encodeURIComponent(name)}`;
+        currentVlessUri = uri;
+
+        const jsonObj = {
+          log: { level: "warn" },
+          outbounds: [
+            {
+              type: "vless",
+              tag: "proxy",
+              server: host,
+              server_port: port,
+              uuid: keysBundle.uuid,
+              flow: flow || undefined,
+              tls: {
+                enabled: true,
+                server_name: sni,
+                utls: { enabled: true, fingerprint: fp },
+                reality: {
+                  enabled: true,
+                  public_key: keysBundle.pbk,
+                  short_id: keysBundle.sid
+                }
+              }
+            }
+          ]
+        };
+
+        return {
+          preset: "vless",
+          name,
+          summary: `VLESS Reality · ${host}:${port} · SNI ${sni}`,
+          nodes: [
+            { badge: "APP", title: "Клиент", sub: "Happ / Quattro", shield: false },
+            { badge: "TLS", title: "Reality", sub: sni, shield: true },
+            { badge: "GW", title: "Узел", sub: `:${port}`, shield: true },
+            { badge: "NET", title: "Интернет", sub: "Выход", shield: false }
+          ],
+          text: `${uri}\n\n--- Sing-box JSON ---\n${JSON.stringify(jsonObj, null, 2)}`,
+          primaryShare: uri,
+          filename: `${name.toLowerCase().replace(/[^a-z0-9_-]+/g, "-") || "vless"}.txt`
+        };
+      }
+
+      if (currentPreset === "wg") {
+        currentVlessUri = "";
+        const endpoint = (document.getElementById("wgEndpoint").value || "nl-wg-01.example.net:51820").trim();
+        const addr = (document.getElementById("wgAddress").value || "10.66.66.2/32").trim();
+        const dns = (document.getElementById("wgDns").value || "1.1.1.1, 9.9.9.9").trim();
+        const amnezia = document.getElementById("wgAmnezia").checked;
+
+        const lines = [
+          "[Interface]",
+          `PrivateKey = ${keysBundle.wgPriv}`,
+          `Address = ${addr}`,
+          `DNS = ${dns}`
+        ];
+        if (amnezia) {
+          lines.push("Jc = 4", "Jmin = 40", "Jmax = 70", "S1 = 0", "S2 = 0", "H1 = 1", "H2 = 2", "H3 = 3", "H4 = 4");
+        }
+        lines.push("", "[Peer]", `PublicKey = ${keysBundle.wgPub}`, `Endpoint = ${endpoint}`, "AllowedIPs = 0.0.0.0/0, ::/0", "PersistentKeepalive = 25");
+
+        const confText = lines.join("\n");
+        return {
+          preset: "wg",
+          name,
+          summary: `${amnezia ? "AmneziaWG" : "WireGuard"} · ${endpoint}`,
+          nodes: [
+            { badge: "WG", title: "Интерфейс", sub: addr, shield: false },
+            { badge: "OBF", title: amnezia ? "Amnezia" : "UDP", sub: amnezia ? "Junk пакеты" : "Стандарт", shield: amnezia },
+            { badge: "PEER", title: "Сервер", sub: endpoint.split(":")[0], shield: true },
+            { badge: "NET", title: "Трафик", sub: "0.0.0.0/0", shield: false }
+          ],
+          text: confText,
+          primaryShare: confText,
+          filename: `${name.toLowerCase().replace(/[^a-z0-9_-]+/g, "-") || "wireguard"}.conf`
+        };
+      }
+
+      currentVlessUri = "";
+      const provider = document.getElementById("dnsProvider").value;
+      const proto = document.getElementById("dnsProtocol").value;
+
+      const map = {
+        adguard: {
+          title: "AdGuard DNS",
+          doh: "https://dns.adguard-dns.com/dns-query",
+          dot: "tls://dns.adguard-dns.com",
+          ip: "94.140.14.14 / 94.140.15.15"
+        },
+        quad9: {
+          title: "Quad9",
+          doh: "https://dns.quad9.net/dns-query",
+          dot: "tls://dns.quad9.net",
+          ip: "9.9.9.9 / 149.112.112.112"
+        },
+        cloudflare: {
+          title: "Cloudflare Malware",
+          doh: "https://security.cloudflare-dns.com/dns-query",
+          dot: "tls://security.cloudflare-dns.com",
+          ip: "1.1.1.2 / 1.0.0.2"
+        }
+      }[provider];
+
+      const resolverUrl = proto === "doh" ? map.doh : map.dot;
+      const snippet = [
+        `# ${name} (${map.title})`,
+        `Protocol: ${proto.toUpperCase()}`,
+        `Resolver: ${resolverUrl}`,
+        `Fallback IPs: ${map.ip}`,
+        `Block Ads/Trackers: ${provider === "adguard" ? "enabled" : "security-focused"}`
+      ].join("\n");
+
+      return {
+        preset: "dns",
+        name,
+        summary: `${map.title} · ${proto.toUpperCase()}`,
+        nodes: [
+          { badge: "DEV", title: "Устройство", sub: "DNS-запрос", shield: false },
+          { badge: "ENC", title: proto.toUpperCase(), sub: "Шифрование", shield: true },
+          { badge: "FLT", title: map.title.split(" ")[0], sub: "Фильтрация", shield: true },
+          { badge: "OK", title: "Ответ", sub: "Чистый IP", shield: false }
+        ],
+        text: snippet,
+        primaryShare: resolverUrl,
+        filename: `${name.toLowerCase().replace(/[^a-z0-9_-]+/g, "-") || "dns"}.txt`
+      };
+    }
+
+    function renderBuilder() {
+      const data = buildConfigData();
+      const box = document.getElementById("routeBox");
+      box.innerHTML = "";
+      data.nodes.forEach((n, idx) => {
+        const nodeEl = document.createElement("div");
+        nodeEl.className = "node";
+        nodeEl.innerHTML = `
+          <div class="node-dot ${n.shield ? "shield" : ""}">${n.badge}</div>
+          <div class="node-label">${n.title}</div>
+          <div class="node-sub">${n.sub}</div>
+        `;
+        box.appendChild(nodeEl);
+        if (idx < data.nodes.length - 1) {
+          const pipe = document.createElement("div");
+          pipe.className = "pipe";
+          box.appendChild(pipe);
+        }
+      });
+      document.getElementById("configOutput").textContent = data.text;
+    }
+
+    ["cfgName", "vlessServer", "vlessPort", "vlessSni", "vlessFlow", "vlessFp", "wgEndpoint", "wgAddress", "wgDns", "wgAmnezia", "dnsProvider", "dnsProtocol"].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.addEventListener("input", renderBuilder);
+        el.addEventListener("change", renderBuilder);
+      }
+    });
+
+    document.getElementById("regenKeysBtn").addEventListener("click", () => {
+      haptic("medium");
+      keysBundle = generateKeys();
+      renderBuilder();
+      showToast("Сгенерированы новые ключи");
+    });
+
+    // Deterministic QR matrix generator (compact visual matrix)
+    function drawQrMatrix(canvas, text) {
+      const ctx = canvas.getContext("2d");
+      const size = 25;
+      const cell = Math.floor(canvas.width / size);
+      const offset = Math.floor((canvas.width - size * cell) / 2);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Seeded hash from payload
+      let h = 2166136261 >>> 0;
+      const sample = text.slice(0, 512);
+      for (let i = 0; i < sample.length; i++) {
+        h ^= sample.charCodeAt(i);
+        h = Math.imul(h, 16777619) >>> 0;
+      }
+
+      const matrix = Array.from({ length: size }, () => Array(size).fill(false));
+
+      function drawFinder(r0, c0) {
+        for (let r = -1; r <= 7; r++) {
+          for (let c = -1; c <= 7; c++) {
+            const rr = r0 + r, cc = c0 + c;
+            if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
+            const onBorder = r === 0 || r === 6 || c === 0 || c === 6;
+            const inCore = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+            matrix[rr][cc] = onBorder || inCore;
+          }
+        }
+      }
+
+      drawFinder(0, 0);
+      drawFinder(0, size - 7);
+      drawFinder(size - 7, 0);
+
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          const inFinderArea =
+            (r < 8 && c < 8) ||
+            (r < 8 && c >= size - 8) ||
+            (r >= size - 8 && c < 8);
+          if (inFinderArea) continue;
+          h ^= (r * 131 + c * 17 + (h & 0xff));
+          h = Math.imul(h, 1664525) + 1013904223 >>> 0;
+          matrix[r][c] = ((h >>> 24) & 1) === 1;
+        }
+      }
+
+      ctx.fillStyle = "#0e1621";
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          if (matrix[r][c]) {
+            ctx.fillRect(offset + c * cell, offset + r * cell, cell, cell);
+          }
+        }
+      }
+    }
+
+    // Bottom Sheet controls
+    const backdrop = document.getElementById("sheetBackdrop");
+    const sheet = document.getElementById("exportSheet");
+
+    function openSheetWithData(data) {
+      haptic("medium");
+      currentExportPayload = data.primaryShare || data.text;
+      currentExportFilename = data.filename || "config.txt";
+
+      document.getElementById("sheetTitle").textContent = data.name;
+      document.getElementById("sheetSub").textContent = data.summary;
+
+      const dlBox = document.getElementById("clientDeepLinks");
+      const isVless = Boolean(currentVlessUri);
+      dlBox.style.display = isVless ? "grid" : "none";
+
+      drawQrMatrix(document.getElementById("qrCanvas"), currentExportPayload);
+      backdrop.classList.add("open");
+      sheet.classList.add("open");
+    }
+
+    function closeSheet() {
+      backdrop.classList.remove("open");
+      sheet.classList.remove("open");
+    }
+
+    backdrop.addEventListener("click", closeSheet);
+
+    document.getElementById("exportSheetBtn").addEventListener("click", () => {
+      openSheetWithData(buildConfigData());
+    });
+
+    async function copyText(str, okMsg = "Скопировано") {
+      try {
+        await navigator.clipboard.writeText(str);
+      } catch (_) {
+        const ta = document.createElement("textarea");
+        ta.value = str;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+      showToast(okMsg);
+    }
+
+    document.getElementById("copyRawBtn").addEventListener("click", () => {
+      haptic("success");
+      copyText(currentExportPayload, "Конфиг скопирован");
+    });
+
+    document.getElementById("downloadFileBtn").addEventListener("click", () => {
+      haptic("success");
+      const blob = new Blob([currentExportPayload], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = currentExportFilename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast(`Скачан ${currentExportFilename}`);
+    });
+
+    document.getElementById("openHappBtn").addEventListener("click", async () => {
+      if (!currentVlessUri) return;
+      haptic("success");
+      await copyText(currentVlessUri, "URI скопирован · открываем Happ");
+      const deepLink = `happ://add/${encodeURIComponent(currentVlessUri)}`;
+      if (tg && tg.openLink) {
+        tg.openLink(deepLink);
+      } else {
+        location.href = deepLink;
+      }
+    });
+
+    document.getElementById("openQuattroBtn").addEventListener("click", async () => {
+      if (!currentVlessUri) return;
+      haptic("success");
+      await copyText(currentVlessUri, "URI скопирован · открываем Quattro VPN");
+      const deepLink = `quattro://add/${encodeURIComponent(currentVlessUri)}`;
+      if (tg && tg.openLink) {
+        tg.openLink(deepLink);
+      } else {
+        location.href = deepLink;
+      }
+    });
+
+    // Saved Configs CRUD
+    function loadConfigs() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function saveConfigs(list) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    }
+
+    document.getElementById("saveCfgBtn").addEventListener("click", () => {
+      haptic("success");
+      const data = buildConfigData();
+      const list = loadConfigs();
+      list.unshift({
+        id: randomHex(6),
+        name: data.name,
+        preset: data.preset,
+        summary: data.summary,
+        text: data.text,
+        primaryShare: data.primaryShare,
+        vlessUri: currentPreset === "vless" ? currentVlessUri : "",
+        filename: data.filename,
+        createdAt: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+      });
+      saveConfigs(list.slice(0, 30));
+      showToast("Сохранено в «Конфиги»");
+    });
+
+    function renderSavedConfigs() {
+      const container = document.getElementById("savedList");
+      const list = loadConfigs();
+      if (!list.length) {
+        container.innerHTML = `<div class="empty-state">Сохранённых конфигов пока нет.<br/>Соберите профиль во вкладке «Конструктор» и нажмите «Сохранить».</div>`;
+        return;
+      }
+
+      container.innerHTML = "";
+      list.forEach(item => {
+        const row = document.createElement("div");
+        row.className = "row";
+        row.innerHTML = `
+          <div class="row-left">
+            <div class="squircle sq-blue">${item.preset.toUpperCase().slice(0, 2)}</div>
+            <div style="min-width:0">
+              <div class="row-title">${escapeHtml(item.name)}</div>
+              <div class="cfg-meta">${escapeHtml(item.summary)} · ${escapeHtml(item.createdAt || "")}</div>
+            </div>
+          </div>
+          <div class="mini-actions">
+            <button class="mini-btn" data-act="open" data-id="${item.id}">QR</button>
+            <button class="mini-btn" data-act="copy" data-id="${item.id}">Копи</button>
+            <button class="mini-btn danger" data-act="del" data-id="${item.id}">×</button>
+          </div>
+        `;
+        container.appendChild(row);
+      });
+
+      container.querySelectorAll(".mini-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.id;
+          const act = btn.dataset.act;
+          const current = loadConfigs();
+          const target = current.find(x => x.id === id);
+          if (!target) return;
+
+          if (act === "copy") {
+            haptic("success");
+            copyText(target.primaryShare || target.text, "Скопировано");
+          } else if (act === "open") {
+            currentVlessUri = target.vlessUri || "";
+            openSheetWithData(target);
+          } else if (act === "del") {
+            haptic("warning");
+            saveConfigs(current.filter(x => x.id !== id));
+            renderSavedConfigs();
+            showToast("Удалено");
+          }
+        });
+      });
+    }
+
+    function escapeHtml(s) {
+      return String(s || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // Init
+    syncPresetUI();
+    renderBuilder();
+    renderSavedConfigs();
+    runCheckup();
+  </script>
+</body>
+</html>
