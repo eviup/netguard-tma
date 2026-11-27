@@ -92,12 +92,8 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 12px;
-      background: linear-gradient(135deg, #087cf5 0%, #1498ff 100%);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
-      box-shadow: 0 10px 28px rgba(0, 91, 205, 0.18);
+      padding: 12px 18px 0;
+      background: transparent;
     }
 
     .brand {
@@ -107,45 +103,22 @@
       min-width: 0;
     }
 
-    .brand-badge {
-      width: 36px;
-      height: 36px;
-      border-radius: 11px;
-      background: rgba(255, 255, 255, 0.18);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      display: grid;
-      place-items: center;
-      color: #fff;
-      font-weight: 700;
-      font-size: 16px;
-      box-shadow: 0 8px 20px rgba(0, 55, 125, 0.18);
-      flex-shrink: 0;
-    }
-
     .brand-title {
-      font-size: 16px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .brand-sub {
-      font-size: 12px;
-      color: rgba(255, 255, 255, 0.78);
+      font-size: 20px;
+      font-weight: 650;
+      letter-spacing: -0.025em;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
     .icon-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      background: rgba(255, 255, 255, 0.14);
-      color: #fff;
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-primary);
       display: grid;
       place-items: center;
       cursor: pointer;
@@ -155,6 +128,16 @@
 
     .icon-btn:active {
       transform: scale(0.92);
+    }
+
+    .icon-btn svg {
+      width: 19px;
+      height: 19px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
 
     /* Views & Transitions */
@@ -180,12 +163,11 @@
     }
 
     .section-label {
-      font-size: 12px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
+      font-size: 15px;
+      font-weight: 650;
+      letter-spacing: -0.01em;
       color: var(--text-secondary);
-      margin: 18px 4px 8px;
+      margin: 22px 2px 10px;
     }
 
     .section-label:first-child {
@@ -296,169 +278,66 @@
     .pill-bad { background: var(--bad-soft); color: var(--bad); }
     .pill-neutral { background: var(--bg-pill); color: var(--accent-bright); }
 
-    /* Score Ring & Radar */
-    .score-hero {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-      min-height: 224px;
-      padding: 18px 16px 68px;
-      text-align: center;
-      color: #fff;
-      background: linear-gradient(145deg, #087cf5 0%, #1699ff 58%, #26a9ff 100%);
-      overflow: hidden;
-      isolation: isolate;
-    }
-
     .checkup-hero {
-      overflow: visible;
-      border: 0;
-      background: transparent;
-      box-shadow: none;
-    }
-
-    .checkup-banner {
-      border-radius: var(--radius-card) var(--radius-card) 20px 20px;
-      box-shadow: 0 16px 34px rgba(0, 95, 213, 0.2);
-      animation: heroRise 0.56s var(--ease) both;
-    }
-
-    .checkup-banner::before,
-    .checkup-banner::after {
-      content: "";
-      position: absolute;
-      z-index: -1;
-      border: 1px solid rgba(255, 255, 255, 0.13);
-      border-radius: 50%;
-      pointer-events: none;
-    }
-
-    .checkup-banner::before {
-      width: 250px;
-      height: 250px;
-      top: 10px;
-      left: 50%;
-      transform: translateX(-50%);
-    }
-
-    .checkup-banner::after {
-      width: 184px;
-      height: 184px;
-      top: 43px;
-      left: 50%;
-      transform: translateX(-50%);
-      border-color: rgba(255, 255, 255, 0.09);
-    }
-
-    .checkup-kicker,
-    .checkup-chip {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      background: rgba(255, 255, 255, 0.12);
-      color: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-    }
-
-    .checkup-kicker {
-      padding: 6px 11px;
-      border-radius: 999px;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.09em;
-    }
-
-    .checkup-kicker .radar-pulse {
-      width: 7px;
-      height: 7px;
-      background: #d6ffe7;
-      box-shadow: 0 0 0 0 rgba(214, 255, 231, 0.52);
-    }
-
-    .checkup-banner .ring-wrap {
-      width: 104px;
-      height: 104px;
-      margin-top: 2px;
-      animation: ringFloat 5s ease-in-out infinite;
-    }
-
-    .checkup-banner .ring-svg {
-      width: 104px;
-      height: 104px;
-    }
-
-    .checkup-banner .ring-track {
-      stroke: rgba(255, 255, 255, 0.28);
-    }
-
-    .checkup-banner .ring-center {
-      color: #fff;
-      text-shadow: 0 2px 12px rgba(0, 43, 109, 0.18);
-    }
-
-    .checkup-banner .ring-center span {
-      color: rgba(255, 255, 255, 0.74);
-    }
-
-    .checkup-chip {
-      position: absolute;
-      right: 16px;
-      bottom: 54px;
-      padding: 6px 10px;
-      border-radius: 999px;
-      font-size: 10px;
-      font-weight: 600;
-    }
-
-    .checkup-panel {
-      position: relative;
-      z-index: 2;
-      margin: -46px 14px 14px;
-      padding: 18px 15px 16px;
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      background: var(--bg-card);
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.28);
-      text-align: center;
-      animation: panelRise 0.48s 0.08s var(--ease) both;
+      padding: 19px 18px 18px;
+      animation: panelRise 0.32s var(--ease) both;
     }
 
     .checkup-status {
-      font-size: 16px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
+      margin: 0;
+      font-size: 19px;
+      font-weight: 650;
+      letter-spacing: -0.025em;
     }
 
     .checkup-description {
-      max-width: 320px;
-      margin: 7px auto 14px;
+      max-width: 38ch;
+      margin: 6px 0 16px;
       color: var(--text-secondary);
-      font-size: 12.5px;
+      font-size: 14px;
       line-height: 1.5;
     }
 
     .checkup-cta {
-      min-height: 43px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #1688f8, #39a9ff);
+      min-height: 48px;
+      border-radius: 12px;
+      background: var(--accent);
       color: #fff;
-      box-shadow: 0 7px 18px rgba(18, 137, 248, 0.22);
     }
 
     .checkup-cta:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 10px 22px rgba(18, 137, 248, 0.3);
+      filter: brightness(1.06);
     }
 
-    .checkup-cta svg {
-      width: 16px;
-      height: 16px;
-      fill: currentColor;
+    .ip-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .ip-reveal {
+      min-height: 36px;
+      padding: 6px 9px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: transparent;
+      color: var(--accent-bright);
+      font: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .ip-reveal:focus-visible,
+    .icon-btn:focus-visible,
+    .btn:focus-visible,
+    .tab-btn:focus-visible {
+      outline: 2px solid var(--accent-bright);
+      outline-offset: 2px;
+    }
+
+    .ip-reveal[hidden] {
+      display: none;
     }
 
     .demo-notice {
@@ -494,83 +373,9 @@
       font-weight: 800;
     }
 
-    @keyframes heroRise {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
     @keyframes panelRise {
-      from { opacity: 0; transform: translateY(8px); }
+      from { opacity: 0; transform: translateY(5px); }
       to { opacity: 1; transform: translateY(0); }
-    }
-
-    @keyframes ringFloat {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-3px); }
-    }
-
-    .ring-wrap {
-      position: relative;
-      width: 84px;
-      height: 84px;
-      flex-shrink: 0;
-    }
-
-    .ring-svg {
-      width: 84px;
-      height: 84px;
-      transform: rotate(-90deg);
-    }
-
-    .ring-track {
-      fill: none;
-      stroke: var(--bg-elevated);
-      stroke-width: 7;
-    }
-
-    .ring-fill {
-      fill: none;
-      stroke: var(--accent-bright);
-      stroke-width: 7;
-      stroke-linecap: round;
-      stroke-dasharray: 220;
-      stroke-dashoffset: 220;
-      transition: stroke-dashoffset 0.75s var(--ease), stroke 0.35s var(--ease);
-    }
-
-    .ring-center {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      font-weight: 700;
-      font-size: 19px;
-      line-height: 1.05;
-    }
-
-    .ring-center span {
-      font-size: 10px;
-      font-weight: 600;
-      color: var(--text-secondary);
-      margin-top: 2px;
-    }
-
-    .radar-pulse {
-      display: inline-block;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--ok);
-      box-shadow: 0 0 0 0 rgba(56, 183, 120, 0.6);
-      animation: pulse 2s infinite;
-    }
-
-    @keyframes pulse {
-      0% { box-shadow: 0 0 0 0 rgba(56, 183, 120, 0.55); }
-      70% { box-shadow: 0 0 0 8px rgba(56, 183, 120, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(56, 183, 120, 0); }
     }
 
     /* Buttons & Inputs */
@@ -595,12 +400,12 @@
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, var(--accent), var(--accent-bright));
+      background: var(--accent);
       color: var(--accent-text);
     }
 
     .btn-primary:hover {
-      background: linear-gradient(135deg, #117de8, #269bed);
+      filter: brightness(1.06);
     }
 
     .btn-secondary {
@@ -1038,58 +843,37 @@
   <div class="app-shell">
     <header class="topbar">
       <div class="brand">
-        <div class="brand-badge">NG</div>
-        <div style="min-width:0">
-          <div class="brand-title">NetGuard TMA</div>
-          <div class="brand-sub" id="envSub">Проверка соединения и профили подключения</div>
-        </div>
+        <div class="brand-title">Проверка соединения</div>
       </div>
       <button class="icon-btn" id="themeBtn" title="Переключить тему" aria-label="Переключить тему">
-        <span id="themeIcon">☀️</span>
+        <svg id="themeIcon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
       </button>
     </header>
 
     <!-- VIEW 1: CHECKUP -->
     <main class="view active" id="view-checkup">
       <div class="card checkup-hero">
-        <div class="score-hero checkup-banner">
-          <div class="checkup-kicker">
-            <span class="radar-pulse" aria-hidden="true"></span>
-            <span>NETGUARD · СТАТУС СОЕДИНЕНИЯ</span>
-          </div>
-          <div class="ring-wrap">
-            <svg class="ring-svg" viewBox="0 0 84 84" role="img" aria-label="Индекс состояния соединения">
-              <circle class="ring-track" cx="42" cy="42" r="35" />
-              <circle class="ring-fill" id="scoreRing" cx="42" cy="42" r="35" />
-            </svg>
-            <div class="ring-center">
-              <div id="scoreValue">—</div>
-              <span>из 100</span>
-            </div>
-          </div>
-          <div class="checkup-chip"><span class="radar-pulse" aria-hidden="true"></span>Проверка браузера</div>
-        </div>
-        <div class="checkup-panel">
-          <div class="checkup-status" id="scoreTitle" aria-live="polite">Готов к проверке</div>
-          <div class="checkup-description" id="scoreDesc">Проверим WebRTC, сеть и защищённость соединения.</div>
-          <button class="btn btn-primary checkup-cta" id="runCheckBtn" type="button">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg>
-            <span>Запустить проверку</span>
-          </button>
-        </div>
+        <h1 class="checkup-status" id="scoreTitle" aria-live="polite">Готовы проверить соединение?</h1>
+        <p class="checkup-description" id="scoreDesc">Проверим сеть, WebRTC и HTTPS. Внешний IP покажем только по запросу.</p>
+        <button class="btn btn-primary checkup-cta" id="runCheckBtn" type="button">
+          <span>Проверить соединение</span>
+        </button>
       </div>
 
-      <div class="section-label">Результаты проверки</div>
+      <div class="section-label">Результаты</div>
       <div class="card" id="checkupList">
         <div class="row">
           <div class="row-left">
             <div class="squircle sq-blue">IP</div>
             <div>
-              <div class="row-title">Внешний IP и сеть</div>
-              <div class="row-sub" id="ipInfo">Определяем...</div>
+              <div class="row-title">Внешний IP</div>
+              <div class="row-sub" id="ipInfo">Не проверено</div>
             </div>
           </div>
-          <span class="pill pill-neutral" id="ipBadge">WAIT</span>
+          <div class="ip-actions">
+            <button class="ip-reveal" id="ipRevealBtn" type="button" aria-controls="ipInfo" aria-expanded="false" hidden>Показать</button>
+            <span class="pill pill-neutral" id="ipBadge">—</span>
+          </div>
         </div>
 
         <div class="row">
@@ -1097,10 +881,10 @@
             <div class="squircle sq-amber">RTC</div>
             <div>
               <div class="row-title">Проверка WebRTC</div>
-              <div class="row-sub" id="webrtcInfo">Проверяем сетевые адреса...</div>
+              <div class="row-sub" id="webrtcInfo">Не проверено</div>
             </div>
           </div>
-          <span class="pill pill-neutral" id="webrtcBadge">WAIT</span>
+          <span class="pill pill-neutral" id="webrtcBadge">—</span>
         </div>
 
         <div class="row">
@@ -1108,67 +892,11 @@
             <div class="squircle sq-green">TLS</div>
             <div>
               <div class="row-title">Защищённый контекст (HTTPS)</div>
-              <div class="row-sub" id="httpsInfo">Проверяем...</div>
+              <div class="row-sub" id="httpsInfo">Не проверено</div>
             </div>
           </div>
-          <span class="pill pill-neutral" id="httpsBadge">WAIT</span>
+          <span class="pill pill-neutral" id="httpsBadge">—</span>
         </div>
-
-        <div class="row">
-          <div class="row-left">
-            <div class="squircle sq-blue">TZ</div>
-            <div>
-              <div class="row-title">Часовой пояс и язык</div>
-              <div class="row-sub" id="tzInfo">Проверяем...</div>
-            </div>
-          </div>
-          <span class="pill pill-neutral" id="tzBadge">INFO</span>
-        </div>
-
-        <div class="row">
-          <div class="row-left">
-            <div class="squircle sq-amber">GL</div>
-            <div>
-              <div class="row-title">Параметры браузера</div>
-              <div class="row-sub" id="glInfo">Проверяем...</div>
-            </div>
-          </div>
-          <span class="pill pill-neutral" id="glBadge">INFO</span>
-        </div>
-      </div>
-
-      <div class="section-label">Профили подключения</div>
-      <div class="card">
-        <button class="row row-btn" data-jump-preset="vless">
-          <div class="row-left">
-            <div class="squircle sq-green">V</div>
-            <div>
-              <div class="row-title">Профиль VLESS Reality</div>
-              <div class="row-sub">Для сервера с настроенным Reality</div>
-            </div>
-          </div>
-          <span class="pill pill-ok">Открыть</span>
-        </button>
-        <button class="row row-btn" data-jump-preset="wg">
-          <div class="row-left">
-            <div class="squircle sq-blue">W</div>
-            <div>
-              <div class="row-title">Профиль WireGuard</div>
-              <div class="row-sub">Параметры WireGuard и AmneziaWG</div>
-            </div>
-          </div>
-          <span class="pill pill-neutral">Открыть</span>
-        </button>
-        <button class="row row-btn" data-jump-preset="dns">
-          <div class="row-left">
-            <div class="squircle sq-amber">D</div>
-            <div>
-              <div class="row-title">Защищённый DNS</div>
-              <div class="row-sub">Выбор зашифрованного DNS-провайдера</div>
-            </div>
-          </div>
-          <span class="pill pill-warn">Открыть</span>
-        </button>
       </div>
     </main>
 
@@ -1403,6 +1131,7 @@
     let currentExportPayload = "";
     let currentExportFilename = "config.txt";
     let currentVlessUri = "";
+    let currentIpDetails = "";
     let keysBundle = generateKeys();
 
     function haptic(type = "light") {
@@ -1462,7 +1191,9 @@
     function applyTheme(mode) {
       const isLight = mode === "light";
       document.documentElement.classList.toggle("light", isLight);
-      document.getElementById("themeIcon").textContent = isLight ? "🌙" : "☀️";
+      document.getElementById("themeIcon").innerHTML = isLight
+        ? '<path d="M20.4 15.4A8.5 8.5 0 0 1 8.6 3.6 8.5 8.5 0 1 0 20.4 15.4Z"/>'
+        : '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>';
       localStorage.setItem(THEME_KEY, mode);
       try {
         if (tg && tg.setHeaderColor) {
@@ -1497,7 +1228,7 @@
       return new Promise(resolve => {
         const RTCPeer = window.RTCPeerConnection || window.webkitRTCPeerConnection || window.mozRTCPeerConnection;
         if (!RTCPeer) {
-          resolve({ status: "ok", text: "RTCPeerConnection недоступен (утечка маловероятна)" });
+          resolve({ status: "unavailable", text: "Проверка WebRTC недоступна" });
           return;
         }
         const ips = new Set();
@@ -1531,11 +1262,11 @@
             /^172\.(1[6-9]|2\d|3[0-1])\./.test(ip)
           );
           if (privateIps.length > 0) {
-            resolve({ status: "warn", text: `Обнаружен локальный адрес: ${privateIps.join(", ")}` });
+            resolve({ status: "warn", text: "Локальный IP доступен через WebRTC" });
           } else if (list.length > 0) {
-            resolve({ status: "ok", text: `Кандидаты: ${list.slice(0, 2).join(", ")}` });
+            resolve({ status: "ok", text: "Локальный IP не обнаружен" });
           } else {
-            resolve({ status: "ok", text: "Локальные ICE-адреса не раскрыты" });
+            resolve({ status: "ok", text: "Локальный IP не обнаружен" });
           }
         }
         setTimeout(finish, 1400);
@@ -1548,7 +1279,7 @@
           const r = await fetch("https://ipwho.is/", { cache: "no-store" });
           const d = await r.json();
           if (!d.success) throw new Error("ipwho fail");
-          return `${d.ip} · ${d.country || ""} ${d.connection && d.connection.isp ? "(" + d.connection.isp + ")" : ""}`.trim();
+          return d.ip;
         },
         async () => {
           const r = await fetch("https://api.ipify.org?format=json", { cache: "no-store" });
@@ -1564,19 +1295,6 @@
       return { ok: false, text: "Не удалось получить внешний IP (проверьте сеть/блокировщики)" };
     }
 
-    function detectWebGL() {
-      try {
-        const canvas = document.createElement("canvas");
-        const gl = canvas.getContext("webgl") || canvas.getContext("experimental-webgl");
-        if (!gl) return "WebGL отключён";
-        const ext = gl.getExtension("WEBGL_debug_renderer_info");
-        const renderer = ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER);
-        return renderer ? String(renderer).slice(0, 64) : "Активен";
-      } catch (_) {
-        return "Недоступно";
-      }
-    }
-
     function setBadge(id, kind, label) {
       const el = document.getElementById(id);
       el.className = `pill pill-${kind}`;
@@ -1585,64 +1303,64 @@
 
     async function runCheckup() {
       haptic("light");
-      setBadge("ipBadge", "neutral", "CHECK");
-      setBadge("webrtcBadge", "neutral", "CHECK");
-      setBadge("httpsBadge", "neutral", "CHECK");
+      const button = document.getElementById("runCheckBtn");
+      const title = document.getElementById("scoreTitle");
+      const description = document.getElementById("scoreDesc");
+      const ipInfo = document.getElementById("ipInfo");
+      const ipRevealBtn = document.getElementById("ipRevealBtn");
+      button.disabled = true;
+      button.querySelector("span").textContent = "Проверяем…";
+      title.textContent = "Проверяем соединение";
+      description.textContent = "Это займёт несколько секунд.";
+      currentIpDetails = "";
+      ipRevealBtn.hidden = true;
+      ipRevealBtn.textContent = "Показать";
+      ipRevealBtn.setAttribute("aria-expanded", "false");
+      ipInfo.textContent = "Проверяем…";
+      setBadge("ipBadge", "neutral", "…");
+      setBadge("webrtcBadge", "neutral", "…");
+      setBadge("httpsBadge", "neutral", "…");
 
       const isSecure = window.isSecureContext || location.protocol === "https:";
       document.getElementById("httpsInfo").textContent = isSecure
-        ? `Протокол ${location.protocol} · Контекст защищён`
-        : "Небезопасный контекст (не HTTPS)";
-      setBadge("httpsBadge", isSecure ? "ok" : "bad", isSecure ? "HTTPS" : "RISK");
-
-      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
-      const lang = navigator.language || "unknown";
-      document.getElementById("tzInfo").textContent = `${tz} · Язык: ${lang}`;
-
-      const glRenderer = detectWebGL();
-      const dnt = navigator.doNotTrack === "1" ? "Запрет отслеживания включён" : "Запрет отслеживания выключен";
-      document.getElementById("glInfo").textContent = `${glRenderer} · ${dnt}`;
+        ? "Страница открыта по защищённому HTTPS"
+        : "Страница открыта без HTTPS";
+      setBadge("httpsBadge", isSecure ? "ok" : "bad", isSecure ? "Защищено" : "Не защищено");
 
       const [ipRes, rtcRes] = await Promise.all([detectIp(), detectWebRTC()]);
-      document.getElementById("ipInfo").textContent = ipRes.text;
-      setBadge("ipBadge", ipRes.ok ? "ok" : "warn", ipRes.ok ? "ONLINE" : "N/A");
+      currentIpDetails = ipRes.ok ? ipRes.text : "";
+      ipInfo.textContent = ipRes.ok ? "Адрес найден · скрыт" : ipRes.text;
+      ipRevealBtn.hidden = !ipRes.ok;
+      setBadge("ipBadge", ipRes.ok ? "ok" : "warn", ipRes.ok ? "Найден" : "Недоступен");
 
       document.getElementById("webrtcInfo").textContent = rtcRes.text;
-      setBadge("webrtcBadge", rtcRes.status === "warn" ? "warn" : "ok", rtcRes.status === "warn" ? "LEAK" : "SAFE");
+      const rtcKind = rtcRes.status === "warn" ? "warn" : rtcRes.status === "unavailable" ? "neutral" : "ok";
+      const rtcLabel = rtcRes.status === "warn" ? "Проверить" : rtcRes.status === "unavailable" ? "Недоступно" : "Готово";
+      setBadge("webrtcBadge", rtcKind, rtcLabel);
 
-      let score = 50;
-      if (isSecure) score += 20;
-      if (ipRes.ok) score += 15;
-      if (rtcRes.status !== "warn") score += 15;
-      score = Math.min(100, Math.max(15, score));
-
-      const ring = document.getElementById("scoreRing");
-      const circumference = 2 * Math.PI * 35;
-      const offset = circumference - (score / 100) * circumference;
-      ring.style.strokeDashoffset = offset;
-      ring.style.stroke = score >= 80 ? "var(--ok)" : score >= 55 ? "var(--warn)" : "var(--bad)";
-
-      document.getElementById("scoreValue").textContent = `${score}`;
-      document.getElementById("scoreTitle").textContent =
-        score >= 80 ? "Хороший уровень защиты" : score >= 55 ? "Базовая защита" : "Требует внимания";
-      document.getElementById("scoreDesc").textContent =
-        rtcRes.status === "warn"
-          ? "Найден локальный IP в WebRTC — используйте VPN и проверьте настройки клиента."
-          : "Проверка завершена. В «Конструкторе» доступны демонстрационные профили.";
+      if (!isSecure) {
+        title.textContent = "Нет защищённого соединения";
+        description.textContent = "Откройте NetGuard по HTTPS и повторите проверку.";
+      } else if (rtcRes.status === "warn") {
+        title.textContent = "Проверьте настройки WebRTC";
+        description.textContent = "Браузер показывает локальный сетевой адрес. Это не оценка всего уровня защиты.";
+      } else {
+        title.textContent = "Проверка завершена";
+        description.textContent = "Проверены HTTPS и WebRTC. Это базовая диагностика, не оценка VPN.";
+      }
+      button.disabled = false;
+      button.querySelector("span").textContent = "Проверить ещё раз";
     }
 
     document.getElementById("runCheckBtn").addEventListener("click", runCheckup);
 
-    // Jump from recommendations to constructor preset
-    document.querySelectorAll("[data-jump-preset]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        haptic("light");
-        currentPreset = btn.dataset.jumpPreset;
-        document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === "builder"));
-        document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === "view-builder"));
-        syncPresetUI();
-        renderBuilder();
-      });
+    document.getElementById("ipRevealBtn").addEventListener("click", event => {
+      const button = event.currentTarget;
+      const isVisible = button.getAttribute("aria-expanded") === "true";
+      const info = document.getElementById("ipInfo");
+      info.textContent = isVisible ? "Адрес найден · скрыт" : currentIpDetails;
+      button.textContent = isVisible ? "Показать" : "Скрыть";
+      button.setAttribute("aria-expanded", String(!isVisible));
     });
 
     // Constructor logic
@@ -2095,7 +1813,6 @@
     syncPresetUI();
     renderBuilder();
     renderSavedConfigs();
-    runCheckup();
   </script>
 </body>
 </html>
