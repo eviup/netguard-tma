@@ -7,18 +7,18 @@
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
-      --bg-app: #0e1621;
-      --bg-header: rgba(23, 33, 43, 0.88);
-      --bg-card: #17212b;
-      --bg-card-hover: #1e2c3a;
-      --bg-elevated: #23303d;
-      --bg-input: #0e1621;
-      --bg-pill: rgba(82, 136, 193, 0.16);
+      --bg-app: #111315;
+      --bg-header: rgba(24, 27, 31, 0.88);
+      --bg-card: #1b1f23;
+      --bg-card-hover: #24292e;
+      --bg-elevated: #2a3036;
+      --bg-input: #14181c;
+      --bg-pill: rgba(47, 155, 255, 0.15);
       --text-primary: #f5f9fc;
       --text-secondary: #8a9ba8;
       --text-muted: #647585;
-      --accent: #5288c1;
-      --accent-bright: #64a5e8;
+      --accent: #1688f8;
+      --accent-bright: #39a9ff;
       --accent-text: #ffffff;
       --ok: #38b778;
       --ok-soft: rgba(56, 183, 120, 0.15);
@@ -80,7 +80,7 @@
       max-width: 640px;
       margin: 0 auto;
       min-height: 100dvh;
-      padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+      padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px));
     }
 
     /* Top Header */
@@ -93,10 +93,11 @@
       justify-content: space-between;
       gap: 12px;
       padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 12px;
-      background: var(--bg-header);
+      background: linear-gradient(135deg, #087cf5 0%, #1498ff 100%);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 10px 28px rgba(0, 91, 205, 0.18);
     }
 
     .brand {
@@ -110,13 +111,14 @@
       width: 36px;
       height: 36px;
       border-radius: 11px;
-      background: linear-gradient(135deg, var(--accent-bright), var(--accent));
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       display: grid;
       place-items: center;
       color: #fff;
       font-weight: 700;
       font-size: 16px;
-      box-shadow: 0 4px 14px rgba(36, 129, 207, 0.35);
+      box-shadow: 0 8px 20px rgba(0, 55, 125, 0.18);
       flex-shrink: 0;
     }
 
@@ -131,7 +133,7 @@
 
     .brand-sub {
       font-size: 12px;
-      color: var(--text-secondary);
+      color: rgba(255, 255, 255, 0.78);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -141,9 +143,9 @@
       width: 36px;
       height: 36px;
       border-radius: 50%;
-      border: 1px solid var(--border);
-      background: var(--bg-elevated);
-      color: var(--text-primary);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
       display: grid;
       place-items: center;
       cursor: pointer;
@@ -233,6 +235,7 @@
 
     .row-btn:hover {
       background: var(--bg-card-hover);
+      transform: translateY(-1px);
     }
 
     .row-btn:active {
@@ -295,10 +298,215 @@
 
     /* Score Ring & Radar */
     .score-hero {
+      position: relative;
       display: flex;
+      flex-direction: column;
       align-items: center;
-      gap: 16px;
-      padding: 16px;
+      gap: 12px;
+      min-height: 224px;
+      padding: 18px 16px 68px;
+      text-align: center;
+      color: #fff;
+      background: linear-gradient(145deg, #087cf5 0%, #1699ff 58%, #26a9ff 100%);
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .checkup-hero {
+      overflow: visible;
+      border: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+
+    .checkup-banner {
+      border-radius: var(--radius-card) var(--radius-card) 20px 20px;
+      box-shadow: 0 16px 34px rgba(0, 95, 213, 0.2);
+      animation: heroRise 0.56s var(--ease) both;
+    }
+
+    .checkup-banner::before,
+    .checkup-banner::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .checkup-banner::before {
+      width: 250px;
+      height: 250px;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .checkup-banner::after {
+      width: 184px;
+      height: 184px;
+      top: 43px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-color: rgba(255, 255, 255, 0.09);
+    }
+
+    .checkup-kicker,
+    .checkup-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.12);
+      color: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .checkup-kicker {
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+    }
+
+    .checkup-kicker .radar-pulse {
+      width: 7px;
+      height: 7px;
+      background: #d6ffe7;
+      box-shadow: 0 0 0 0 rgba(214, 255, 231, 0.52);
+    }
+
+    .checkup-banner .ring-wrap {
+      width: 104px;
+      height: 104px;
+      margin-top: 2px;
+      animation: ringFloat 5s ease-in-out infinite;
+    }
+
+    .checkup-banner .ring-svg {
+      width: 104px;
+      height: 104px;
+    }
+
+    .checkup-banner .ring-track {
+      stroke: rgba(255, 255, 255, 0.28);
+    }
+
+    .checkup-banner .ring-center {
+      color: #fff;
+      text-shadow: 0 2px 12px rgba(0, 43, 109, 0.18);
+    }
+
+    .checkup-banner .ring-center span {
+      color: rgba(255, 255, 255, 0.74);
+    }
+
+    .checkup-chip {
+      position: absolute;
+      right: 16px;
+      bottom: 54px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 600;
+    }
+
+    .checkup-panel {
+      position: relative;
+      z-index: 2;
+      margin: -46px 14px 14px;
+      padding: 18px 15px 16px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: var(--bg-card);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.28);
+      text-align: center;
+      animation: panelRise 0.48s 0.08s var(--ease) both;
+    }
+
+    .checkup-status {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .checkup-description {
+      max-width: 320px;
+      margin: 7px auto 14px;
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+
+    .checkup-cta {
+      min-height: 43px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #1688f8, #39a9ff);
+      color: #fff;
+      box-shadow: 0 7px 18px rgba(18, 137, 248, 0.22);
+    }
+
+    .checkup-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 22px rgba(18, 137, 248, 0.3);
+    }
+
+    .checkup-cta svg {
+      width: 16px;
+      height: 16px;
+      fill: currentColor;
+    }
+
+    .demo-notice {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin: 4px 0 16px;
+      padding: 11px 12px;
+      border: 1px solid rgba(57, 169, 255, 0.22);
+      border-radius: 12px;
+      background: rgba(57, 169, 255, 0.08);
+      color: var(--text-secondary);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .demo-notice strong {
+      display: block;
+      margin-bottom: 2px;
+      color: var(--text-primary);
+      font-size: 12px;
+    }
+
+    .demo-notice-icon {
+      display: grid;
+      width: 22px;
+      height: 22px;
+      flex: 0 0 22px;
+      place-items: center;
+      border-radius: 7px;
+      background: rgba(57, 169, 255, 0.16);
+      color: var(--accent-bright);
+      font-weight: 800;
+    }
+
+    @keyframes heroRise {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes panelRise {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes ringFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-3px); }
     }
 
     .ring-wrap {
@@ -387,12 +595,12 @@
     }
 
     .btn-primary {
-      background: var(--accent);
+      background: linear-gradient(135deg, var(--accent), var(--accent-bright));
       color: var(--accent-text);
     }
 
     .btn-primary:hover {
-      background: var(--accent-bright);
+      background: linear-gradient(135deg, #117de8, #269bed);
     }
 
     .btn-secondary {
@@ -476,9 +684,9 @@
     }
 
     .seg-btn.active {
-      background: var(--bg-elevated);
-      color: var(--text-primary);
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+      background: linear-gradient(135deg, var(--accent), var(--accent-bright));
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(20, 136, 248, 0.24);
     }
 
     /* Switch */
@@ -655,37 +863,59 @@
     /* Bottom Tab Bar */
     .tabbar {
       position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
+      left: 50%;
+      right: auto;
+      bottom: calc(10px + env(safe-area-inset-bottom, 0px));
       z-index: 25;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      background: var(--bg-header);
+      width: min(366px, calc(100% - 32px));
+      padding: 5px;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 999px;
+      background: rgba(27, 30, 34, 0.88);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      border-top: 1px solid var(--border);
-      padding-bottom: env(safe-area-inset-bottom, 0px);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.38);
+      transform: translateX(-50%);
     }
 
     .tab-btn {
+      min-height: 50px;
       border: none;
+      border-radius: 999px;
       background: transparent;
       color: var(--text-secondary);
       font-family: inherit;
       font-size: 11px;
       font-weight: 600;
-      padding: 8px 6px 9px;
+      padding: 7px 6px;
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: center;
       gap: 3px;
       cursor: pointer;
-      transition: color 0.18s var(--ease);
+      transition: color 0.22s var(--ease), background-color 0.22s var(--ease), transform 0.22s var(--ease);
     }
 
     .tab-btn.active {
-      color: var(--accent-bright);
+      color: #fff;
+      background: linear-gradient(135deg, #1688f8, #39a9ff);
+      box-shadow: 0 5px 15px rgba(18, 137, 248, 0.3);
+      transform: translateY(-1px);
+    }
+
+    .tab-btn:hover:not(.active) {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .tab-btn:focus-visible,
+    .btn:focus-visible,
+    .icon-btn:focus-visible {
+      outline: 2px solid var(--accent-bright);
+      outline-offset: 3px;
     }
 
     .tab-btn svg {
@@ -791,6 +1021,17 @@
       opacity: 1;
       transform: translate(-50%, 0);
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -800,7 +1041,7 @@
         <div class="brand-badge">NG</div>
         <div style="min-width:0">
           <div class="brand-title">NetGuard TMA</div>
-          <div class="brand-sub" id="envSub">Диагностика и генератор конфигов</div>
+          <div class="brand-sub" id="envSub">Проверка соединения и профили подключения</div>
         </div>
       </div>
       <button class="icon-btn" id="themeBtn" title="Переключить тему" aria-label="Переключить тему">
@@ -810,40 +1051,41 @@
 
     <!-- VIEW 1: CHECKUP -->
     <main class="view active" id="view-checkup">
-      <div class="card">
-        <div class="score-hero">
+      <div class="card checkup-hero">
+        <div class="score-hero checkup-banner">
+          <div class="checkup-kicker">
+            <span class="radar-pulse" aria-hidden="true"></span>
+            <span>NETGUARD · СТАТУС СОЕДИНЕНИЯ</span>
+          </div>
           <div class="ring-wrap">
-            <svg class="ring-svg" viewBox="0 0 84 84">
+            <svg class="ring-svg" viewBox="0 0 84 84" role="img" aria-label="Индекс состояния соединения">
               <circle class="ring-track" cx="42" cy="42" r="35" />
               <circle class="ring-fill" id="scoreRing" cx="42" cy="42" r="35" />
             </svg>
             <div class="ring-center">
               <div id="scoreValue">—</div>
-              <span>INDEX</span>
+              <span>из 100</span>
             </div>
           </div>
-          <div style="flex:1;min-width:0">
-            <div style="display:flex;align-items:center;gap:7px;font-weight:700;font-size:15px">
-              <span class="radar-pulse"></span>
-              <span id="scoreTitle">Проверка окружения</span>
-            </div>
-            <div class="row-sub" id="scoreDesc">Анализируем IP, WebRTC и параметры сессии...</div>
-            <div style="margin-top:10px">
-              <button class="btn btn-primary" id="runCheckBtn" style="padding:8px 12px;font-size:13px">
-                Обновить чекап
-              </button>
-            </div>
-          </div>
+          <div class="checkup-chip"><span class="radar-pulse" aria-hidden="true"></span>Проверка браузера</div>
+        </div>
+        <div class="checkup-panel">
+          <div class="checkup-status" id="scoreTitle" aria-live="polite">Готов к проверке</div>
+          <div class="checkup-description" id="scoreDesc">Проверим WebRTC, сеть и защищённость соединения.</div>
+          <button class="btn btn-primary checkup-cta" id="runCheckBtn" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg>
+            <span>Запустить проверку</span>
+          </button>
         </div>
       </div>
 
-      <div class="section-label">Сетевые и браузерные показатели</div>
+      <div class="section-label">Результаты проверки</div>
       <div class="card" id="checkupList">
         <div class="row">
           <div class="row-left">
             <div class="squircle sq-blue">IP</div>
             <div>
-              <div class="row-title">Внешний IP и провайдер</div>
+              <div class="row-title">Внешний IP и сеть</div>
               <div class="row-sub" id="ipInfo">Определяем...</div>
             </div>
           </div>
@@ -854,8 +1096,8 @@
           <div class="row-left">
             <div class="squircle sq-amber">RTC</div>
             <div>
-              <div class="row-title">Утечка локального IP (WebRTC)</div>
-              <div class="row-sub" id="webrtcInfo">Тестируем ICE-кандидаты...</div>
+              <div class="row-title">Проверка WebRTC</div>
+              <div class="row-sub" id="webrtcInfo">Проверяем сетевые адреса...</div>
             </div>
           </div>
           <span class="pill pill-neutral" id="webrtcBadge">WAIT</span>
@@ -887,7 +1129,7 @@
           <div class="row-left">
             <div class="squircle sq-amber">GL</div>
             <div>
-              <div class="row-title">WebGL и сигналы трекинга</div>
+              <div class="row-title">Параметры браузера</div>
               <div class="row-sub" id="glInfo">Проверяем...</div>
             </div>
           </div>
@@ -895,14 +1137,14 @@
         </div>
       </div>
 
-      <div class="section-label">Быстрые рекомендации</div>
+      <div class="section-label">Профили подключения</div>
       <div class="card">
         <button class="row row-btn" data-jump-preset="vless">
           <div class="row-left">
             <div class="squircle sq-green">V</div>
             <div>
-              <div class="row-title">Собрать VLESS + XTLS-Vision + Reality</div>
-              <div class="row-sub">Маскировка трафика под легитимный TLS-сайт</div>
+              <div class="row-title">Профиль VLESS Reality</div>
+              <div class="row-sub">Для сервера с настроенным Reality</div>
             </div>
           </div>
           <span class="pill pill-ok">Открыть</span>
@@ -911,8 +1153,8 @@
           <div class="row-left">
             <div class="squircle sq-blue">W</div>
             <div>
-              <div class="row-title">Собрать WireGuard / AmneziaWG</div>
-              <div class="row-sub">Высокая скорость и обфускация заголовков</div>
+              <div class="row-title">Профиль WireGuard</div>
+              <div class="row-sub">Параметры WireGuard и AmneziaWG</div>
             </div>
           </div>
           <span class="pill pill-neutral">Открыть</span>
@@ -921,8 +1163,8 @@
           <div class="row-left">
             <div class="squircle sq-amber">D</div>
             <div>
-              <div class="row-title">Собрать DNS-фильтр (DoH / DoT)</div>
-              <div class="row-sub">Блокировка рекламы, трекеров и утечек DNS</div>
+              <div class="row-title">Защищённый DNS</div>
+              <div class="row-sub">Выбор зашифрованного DNS-провайдера</div>
             </div>
           </div>
           <span class="pill pill-warn">Открыть</span>
@@ -933,22 +1175,26 @@
     <!-- VIEW 2: CONSTRUCTOR -->
     <section class="view" id="view-builder">
       <div class="card card-pad">
-        <div class="seg" role="tablist">
-          <button class="seg-btn active" data-preset="vless">VLESS Reality</button>
+        <div class="seg" role="tablist" aria-label="Тип профиля">
+          <button class="seg-btn active" data-preset="vless">VLESS</button>
           <button class="seg-btn" data-preset="wg">WireGuard</button>
-          <button class="seg-btn" data-preset="dns">DNS Filter</button>
+          <button class="seg-btn" data-preset="dns">DNS</button>
+        </div>
+        <div class="demo-notice" role="note">
+          <span class="demo-notice-icon" aria-hidden="true">i</span>
+          <span><strong>Демо-режим</strong>Профиль не подключает к VPN: для этого нужны действующие параметры сервера.</span>
         </div>
 
         <div class="field">
           <label for="cfgName">Название профиля</label>
-          <input class="input" id="cfgName" type="text" value="EU-Reality-01" maxlength="48" />
+          <input class="input" id="cfgName" type="text" value="Мой профиль" maxlength="48" />
         </div>
 
         <!-- VLESS Fields -->
         <div id="fields-vless">
           <div class="field">
-            <label for="vlessServer">Сервер (IP или домен)</label>
-            <input class="input" id="vlessServer" type="text" value="de-edge-01.example.net" />
+            <label for="vlessServer">Адрес VPN-сервера</label>
+            <input class="input" id="vlessServer" type="text" value="vpn.example.net" />
           </div>
           <div class="btn-row field">
             <div>
@@ -956,7 +1202,7 @@
               <input class="input" id="vlessPort" type="number" value="443" min="1" max="65535" />
             </div>
             <div>
-              <label for="vlessSni">SNI (маскировка)</label>
+              <label for="vlessSni">Имя SNI</label>
               <input class="input" id="vlessSni" type="text" value="www.cloudflare.com" />
             </div>
           </div>
@@ -965,7 +1211,7 @@
               <label for="vlessFlow">Flow</label>
               <select class="select" id="vlessFlow">
                 <option value="xtls-rprx-vision" selected>xtls-rprx-vision</option>
-                <option value="">без flow (mux)</option>
+                <option value="">Без flow</option>
               </select>
             </div>
             <div>
@@ -984,7 +1230,7 @@
         <div id="fields-wg" style="display:none">
           <div class="field">
             <label for="wgEndpoint">Endpoint (host:port)</label>
-            <input class="input" id="wgEndpoint" type="text" value="nl-wg-01.example.net:51820" />
+            <input class="input" id="wgEndpoint" type="text" value="vpn.example.net:51820" />
           </div>
           <div class="btn-row field">
             <div>
@@ -998,8 +1244,8 @@
           </div>
           <div class="row" style="padding:10px 0 2px;border:none">
             <div>
-              <div class="row-title" style="font-size:13.5px">AmneziaWG обфускация (Jc / Jmin / Jmax)</div>
-              <div class="row-sub">Добавляет junk-пакеты для обхода DPI</div>
+              <div class="row-title" style="font-size:13.5px">Параметры маскировки AmneziaWG</div>
+              <div class="row-sub">Добавляет параметры маскировки AmneziaWG</div>
             </div>
             <label class="switch">
               <input type="checkbox" id="wgAmnezia" checked />
@@ -1028,7 +1274,7 @@
         </div>
       </div>
 
-      <div class="section-label">Визуализация маршрута</div>
+      <div class="section-label">Схема подключения</div>
       <div class="card card-pad">
         <div class="route-box" id="routeBox"></div>
         <div class="code-preview" id="configOutput"></div>
@@ -1037,14 +1283,14 @@
           <button class="btn btn-primary" id="exportSheetBtn">QR и экспорт</button>
         </div>
         <button class="btn btn-secondary" id="saveCfgBtn" style="margin-top:8px">
-          Сохранить в «Конфиги»
+          Сохранить профиль
         </button>
       </div>
     </section>
 
     <!-- VIEW 3: SAVED CONFIGS & CLIENTS -->
     <section class="view" id="view-configs">
-      <div class="section-label">Сохранённые конфигурации</div>
+      <div class="section-label">Мои профили</div>
       <div class="card" id="savedList"></div>
 
       <div class="section-label">Поддерживаемые клиенты</div>
@@ -1064,7 +1310,7 @@
             <div class="squircle sq-blue">Q</div>
             <div>
               <div class="row-title">Quattro VPN</div>
-              <div class="row-sub">Мобильный и десктоп клиент · VLESS / XTLS / Профили</div>
+              <div class="row-sub">Клиенты для телефона и компьютера · VLESS / XTLS</div>
             </div>
           </div>
           <span class="pill pill-neutral">Deep-Link</span>
@@ -1100,7 +1346,7 @@
         <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
         <path d="m9 12 2 2 4-4" />
       </svg>
-      <span>Чекап</span>
+      <span>Проверка</span>
     </button>
     <button class="tab-btn" data-tab="builder">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1123,8 +1369,8 @@
   <div class="backdrop" id="sheetBackdrop"></div>
   <div class="sheet" id="exportSheet" role="dialog" aria-modal="true">
     <div class="sheet-handle"></div>
-    <div class="sheet-title" id="sheetTitle">Экспорт конфигурации</div>
-    <div class="sheet-sub" id="sheetSub">QR-код, быстрый импорт и копирование</div>
+    <div class="sheet-title" id="sheetTitle">Экспорт профиля</div>
+    <div class="sheet-sub" id="sheetSub">Сканирование, копирование и файл</div>
 
     <div class="qr-box">
       <canvas id="qrCanvas" width="200" height="200"></canvas>
@@ -1220,7 +1466,7 @@
       localStorage.setItem(THEME_KEY, mode);
       try {
         if (tg && tg.setHeaderColor) {
-          tg.setHeaderColor(isLight ? "#ffffff" : "#17212b");
+          tg.setHeaderColor("#087cf5");
         }
       } catch (_) {}
     }
@@ -1354,7 +1600,7 @@
       document.getElementById("tzInfo").textContent = `${tz} · Язык: ${lang}`;
 
       const glRenderer = detectWebGL();
-      const dnt = navigator.doNotTrack === "1" ? "DNT: ON" : "DNT: OFF";
+      const dnt = navigator.doNotTrack === "1" ? "Запрет отслеживания включён" : "Запрет отслеживания выключен";
       document.getElementById("glInfo").textContent = `${glRenderer} · ${dnt}`;
 
       const [ipRes, rtcRes] = await Promise.all([detectIp(), detectWebRTC()]);
@@ -1382,7 +1628,7 @@
       document.getElementById("scoreDesc").textContent =
         rtcRes.status === "warn"
           ? "Найден локальный IP в WebRTC — используйте VPN и проверьте настройки клиента."
-          : "Соберите конфиг под вашу задачу во вкладке «Конструктор».";
+          : "Проверка завершена. В «Конструкторе» доступны демонстрационные профили.";
     }
 
     document.getElementById("runCheckBtn").addEventListener("click", runCheckup);
@@ -1507,7 +1753,7 @@
           summary: `${amnezia ? "AmneziaWG" : "WireGuard"} · ${endpoint}`,
           nodes: [
             { badge: "WG", title: "Интерфейс", sub: addr, shield: false },
-            { badge: "OBF", title: amnezia ? "Amnezia" : "UDP", sub: amnezia ? "Junk пакеты" : "Стандарт", shield: amnezia },
+            { badge: "OBF", title: amnezia ? "Amnezia" : "UDP", sub: amnezia ? "Пакеты-заполнители" : "Стандарт", shield: amnezia },
             { badge: "PEER", title: "Сервер", sub: endpoint.split(":")[0], shield: true },
             { badge: "NET", title: "Трафик", sub: "0.0.0.0/0", shield: false }
           ],
@@ -1535,7 +1781,7 @@
           ip: "9.9.9.9 / 149.112.112.112"
         },
         cloudflare: {
-          title: "Cloudflare Malware",
+          title: "Cloudflare Security",
           doh: "https://security.cloudflare-dns.com/dns-query",
           dot: "tls://security.cloudflare-dns.com",
           ip: "1.1.1.2 / 1.0.0.2"
@@ -1601,7 +1847,7 @@
       haptic("medium");
       keysBundle = generateKeys();
       renderBuilder();
-      showToast("Сгенерированы новые ключи");
+      showToast("Созданы тестовые ключи");
     });
 
     // Deterministic QR matrix generator (compact visual matrix)
@@ -1731,7 +1977,7 @@
     document.getElementById("openHappBtn").addEventListener("click", async () => {
       if (!currentVlessUri) return;
       haptic("success");
-      await copyText(currentVlessUri, "URI скопирован · открываем Happ");
+      await copyText(currentVlessUri, "Ссылка скопирована. Открываем Happ…");
       const deepLink = `happ://add/${encodeURIComponent(currentVlessUri)}`;
       if (tg && tg.openLink) {
         tg.openLink(deepLink);
@@ -1743,7 +1989,7 @@
     document.getElementById("openQuattroBtn").addEventListener("click", async () => {
       if (!currentVlessUri) return;
       haptic("success");
-      await copyText(currentVlessUri, "URI скопирован · открываем Quattro VPN");
+      await copyText(currentVlessUri, "Ссылка скопирована. Открываем Quattro VPN…");
       const deepLink = `quattro://add/${encodeURIComponent(currentVlessUri)}`;
       if (tg && tg.openLink) {
         tg.openLink(deepLink);
@@ -1781,14 +2027,14 @@
         createdAt: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
       });
       saveConfigs(list.slice(0, 30));
-      showToast("Сохранено в «Конфиги»");
+      showToast("Профиль сохранён");
     });
 
     function renderSavedConfigs() {
       const container = document.getElementById("savedList");
       const list = loadConfigs();
       if (!list.length) {
-        container.innerHTML = `<div class="empty-state">Сохранённых конфигов пока нет.<br/>Соберите профиль во вкладке «Конструктор» и нажмите «Сохранить».</div>`;
+        container.innerHTML = `<div class="empty-state">Пока здесь пусто.<br/>Создайте профиль и сохраните его для быстрого доступа.</div>`;
         return;
       }
 
@@ -1806,7 +2052,7 @@
           </div>
           <div class="mini-actions">
             <button class="mini-btn" data-act="open" data-id="${item.id}">QR</button>
-            <button class="mini-btn" data-act="copy" data-id="${item.id}">Копи</button>
+            <button class="mini-btn" data-act="copy" data-id="${item.id}">Копировать</button>
             <button class="mini-btn danger" data-act="del" data-id="${item.id}">×</button>
           </div>
         `;
